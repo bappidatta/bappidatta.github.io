@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "powershell",
+      "Shell(Remove-Item:*)",
+      "Shell(Get-ChildItem:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../config';
+import { SITE, BRAND, SOCIALS, EDUCATION, EXPERIENCE } from '../config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -7,11 +7,25 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  /** Extra JSON-LD nodes emitted alongside the Person schema */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = SITE.description } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  schema,
+} = Astro.props;
+
 const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.title}`;
 const canonical = new URL(Astro.url.pathname, SITE.url);
+const ogImage = new URL(SITE.ogImage, SITE.url);
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -20,7 +34,33 @@ const personJsonLd = {
   jobTitle: SITE.title,
   description: SITE.description,
   url: SITE.url,
+  email: `mailto:${SOCIALS.find((s) => s.icon === 'mail')?.url.replace('mailto:', '') ?? ''}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.location,
+  },
+  alumniOf: EDUCATION.map((e) => ({
+    '@type': 'CollegeOrUniversity',
+    name: e.school,
+  })),
+  worksFor: {
+    '@type': 'Organization',
+    name: EXPERIENCE[0].company,
+  },
+  knowsAbout: [
+    'Artificial intelligence engineering',
+    'Retrieval-augmented generation',
+    'Agentic software engineering',
+    'Large language model integration',
+    'ASP.NET Core',
+    'React',
+    'SQL Server',
+    'Enterprise application modernization',
+  ],
+  sameAs: SOCIALS.filter((s) => s.url.startsWith('http')).map((s) => s.url),
 };
+
+const extraSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 
 <!doctype html>
@@ -30,36 +70,54 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={new URL('/favicon.svg', SITE.url).href} />
     <link rel="shortcut icon" type="image/svg+xml" href={new URL('/favicon.svg', SITE.url).href} />
     <link rel="alternate" type="application/rss+xml" title="Blog RSS" href="/rss.xml" />
-    <meta property="og:type" content="website" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${SITE.name} — ${BRAND.identity}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime.toISOString()} />
+      )
+    }
+    {
+      modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+      )
+    }
+
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
-    <!-- Prevent theme flash: dark is default; apply saved/system theme before paint -->
-    <script is:inline>
-      (function () {
-        var saved = localStorage.getItem('theme');
-        var light = saved
-          ? saved === 'light'
-          : matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.classList.toggle('light', light);
-      })();
-    </script>
-    <!-- Typography: Inter + JetBrains Mono -->
+    {
+      extraSchema.map((node) => (
+        <script type="application/ld+json" set:html={JSON.stringify(node)} />
+      ))
+    }
+
+    <!-- Typography: Space Grotesk (display) + Instrument Serif (editorial accent) + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
+
     <!-- Scroll reveal -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <script>
       const io = new IntersectionObserver(
         (entries) => {
@@ -72,7 +130,7 @@ const personJsonLd = {
         },
         { rootMargin: '0px 0px -8% 0px' }
       );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      document.querySelectorAll('.reveal, .kinetic').forEach((el) => io.observe(el));
     </script>
     {
       SITE.analytics.provider === 'plausible' && (
@@ -86,8 +144,10 @@ const personJsonLd = {
     }
   </head>
   <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
     <Header />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer />

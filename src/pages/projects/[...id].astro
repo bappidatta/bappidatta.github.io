@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyLayout from '../../components/CaseStudyLayout.astro';
+import { SITE } from '../../config';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const data = project.data;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.title,
+  description: data.description,
+  url: new URL(`/projects/${project.id}/`, SITE.url).href,
+  author: { '@type': 'Person', name: SITE.name },
+  datePublished: data.date.toISOString(),
+  keywords: data.tags.join(', '),
+};
+---
+
+<BaseLayout title={data.title} description={data.description} schema={schema}>
+  <CaseStudyLayout
+    title={data.title}
+    description={data.description}
+    pillar={data.pillar}
+    kind={data.kind}
+    date={data.date}
+    role={data.role}
+    context={data.context}
+    problem={data.problem}
+    outcome={data.outcome}
+    architecture={data.architecture}
+    tags={data.tags}
+    demoUrl={data.demoUrl}
+    repoUrl={data.repoUrl}
+    needsReview={data.needsReview}
+    diagram={data.diagram}
+  >
+    <Content />
+  </CaseStudyLayout>
+</BaseLayout>

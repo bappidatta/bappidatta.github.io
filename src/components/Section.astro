@@ -1,0 +1,43 @@
+---
+import KineticHeading from './KineticHeading.astro';
+
+interface Props {
+  id?: string;
+  index?: string;
+  eyebrow: string;
+  title: string;
+  /** Word rendered in the editorial serif accent */
+  serif?: string;
+  lead?: string;
+  /** Section hue: mint | teal | cyan | violet | warm */
+  accent?: 'mint' | 'teal' | 'cyan' | 'violet' | 'warm';
+}
+
+const { id, index, eyebrow, title, serif, lead, accent } = Astro.props;
+---
+
+<section class="section reveal" id={id} data-accent={accent}>
+  <div class="hairline"></div>
+  <header class="head">
+    <p class="eyebrow">{index ? `${index} · ${eyebrow}` : eyebrow}</p>
+    <KineticHeading text={title} serif={serif} as="h2" />
+    {lead && <p class="lead">{lead}</p>}
+  </header>
+  <slot />
+</section>
+
+<style>
+  .head {
+    margin: 1.5rem 0 2.5rem;
+  }
+  .head :global(h2) {
+    font-size: var(--step-3);
+    max-width: 22ch;
+  }
+  .head :global(.serif) {
+    color: var(--section-accent, var(--mint));
+  }
+  .head .lead {
+    margin: 1rem 0 0;
+  }
+</style>

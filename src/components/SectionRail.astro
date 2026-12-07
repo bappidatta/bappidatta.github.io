@@ -1,0 +1,106 @@
+---
+interface Section {
+  id: string;
+  number: string;
+  label: string;
+}
+
+interface Props {
+  sections: Section[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav class="rail" aria-label="Section index">
+  <ol>
+    {
+      sections.map((s) => (
+        <li>
+          <a
+            href={`#${s.id}`}
+            data-rail-link={s.id}
+            aria-label={`${s.number} ${s.label}`}
+          >
+            <span class="num mono">{s.number}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .rail {
+    position: fixed;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: none;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    color: var(--text-faint);
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    transition: color var(--dur) ease;
+  }
+  a::before {
+    content: "";
+    width: 10px;
+    height: 1px;
+    background: currentColor;
+    transition: width var(--dur) var(--ease);
+  }
+  a:hover,
+  a[aria-current='true'] {
+    color: var(--accent);
+  }
+  a[aria-current='true']::before {
+    width: 22px;
+  }
+  @media (min-width: 1240px) {
+    .rail {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]')
+  );
+  if (links.length) {
+    const targets = links
+      .map((l) => document.getElementById(l.dataset.railLink ?? ''))
+      .filter((t): t is HTMLElement => t !== null);
+
+    const setCurrent = (id: string) => {
+      for (const link of links) {
+        link.setAttribute('aria-current', String(link.dataset.railLink === id));
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

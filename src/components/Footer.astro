@@ -1,13 +1,14 @@
 ---
-import { SITE, SOCIALS } from '../config';
+import { SITE, BRAND, SOCIALS } from '../config';
 const year = new Date().getFullYear();
 ---
 
 <footer>
   <div class="inner">
     <div class="left">
-      <span class="mono brand"><span class="mark">◆</span>{SITE.name}</span>
-      <p class="muted">Full-stack engineer — .NET, React, SQL Server. ERP & FinTech delivered on time, on budget.</p>
+      <span class="brand"><span class="mark" aria-hidden="true"></span>{SITE.name}</span>
+      <p class="muted">{SITE.title} — {BRAND.specializations.join(' · ')}</p>
+      <p class="muted small">{SITE.location} · {SITE.timezone}</p>
     </div>
     <nav class="socials" aria-label="Social links">
       {
@@ -21,14 +22,14 @@ const year = new Date().getFullYear();
   </div>
   <div class="bottom mono">
     <span>© {year} {SITE.name}</span>
-    <span>Built with Astro · Static · 0 JS frameworks</span>
+    <span>Built with Astro · Static · No client framework</span>
   </div>
 </footer>
 
 <style>
   footer {
     border-top: 1px solid var(--border);
-    padding: 2.5rem 1.5rem 2rem;
+    padding: 3rem 1.5rem 2rem;
     background: var(--bg-soft);
   }
   .inner {
@@ -41,16 +42,27 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
   }
   .brand {
+    font-family: var(--font-display);
     color: var(--text);
     font-weight: 600;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
-  .mark { color: var(--accent); font-size: 0.7rem; }
+  .mark {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
   .left p {
-    margin: 0.5rem 0 0;
-    font-size: 0.875rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.9rem;
+    max-width: 46ch;
+  }
+  .left .small {
+    font-size: 0.8rem;
+    color: var(--text-faint);
   }
   .socials {
     display: flex;

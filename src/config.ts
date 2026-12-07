@@ -1,17 +1,24 @@
 /**
  * Central site configuration — single source of truth for site content.
- * All professional details are drawn from public/Bappi_Datta_Resume.pdf.
+ *
+ * Professional history (EXPERIENCE, EDUCATION, AWARDS) is drawn from
+ * public/Bappi_Datta_Resume.pdf and must not be edited without checking it.
+ *
+ * AI engineering content is deliberately conservative: anything not yet
+ * confirmed is flagged with `needsReview` / `illustrative` so the site never
+ * publishes an unverified technical claim.
  */
+
 export const SITE = {
   url: "https://bappidatta.github.io",
   name: "Bappi Datta",
-  title: "Full-Stack Software Engineer",
+  title: "AI Engineer",
   description:
-    "Full-stack software engineer with 14+ years of experience building ERP and FinTech systems with C#, ASP.NET Core, React, and SQL Server.",
+    "AI Engineer specializing in applied AI, retrieval-augmented generation, and agentic engineering — built on 14+ years of enterprise software engineering.",
   location: "Dhaka, Bangladesh",
   timezone: "UTC+6",
-  status: "Open to new opportunities",
   resumeUrl: "/Bappi_Datta_Resume.pdf",
+  ogImage: "/og-image.svg",
   analytics: {
     provider: null as "plausible" | "umami" | null,
     plausibleDomain: "example.com",
@@ -20,109 +27,351 @@ export const SITE = {
   },
 };
 
-export const HERO = {
-  headline: "I build software that ships — and stays shipped.",
-  focus:
-    "Full-stack engineering across .NET, React, and SQL Server — delivering ERP and FinTech systems on time, on budget, and built to last.",
-  prompt: "~/whoami",
+export const BRAND = {
+  identity: "AI Engineer",
+  headline: "Engineering Intelligence. Building What's Next.",
+  supporting:
+    "I build intelligent applications and agentic engineering workflows, combining AI capabilities with 14+ years of software engineering experience.",
+  specializations: ["Applied AI", "Agentic Engineering", "RAG"],
+  years: "14+",
+  supportingIdentity: "Senior Full-Stack Software Engineer",
+  positioning:
+    "Fourteen-plus years of enterprise engineering depth, applied to building AI systems that hold up in production.",
+  /** The four things that must never be conflated in copy. */
+  distinctions: [
+    {
+      title: "Building AI-powered applications",
+      body: "Retrieval-augmented generation systems and LLM-integrated applications I design and implement myself.",
+    },
+    {
+      title: "Using agentic coding tools",
+      body: "Kiro, Command Code, GitHub Copilot, and Codex as instruments in my development process — tools I use, not models I built.",
+    },
+    {
+      title: "Designing agent capabilities",
+      body: "Custom Skills, Workflows, and Powers that package reusable instructions and context for coding agents.",
+    },
+    {
+      title: "Enterprise software engineering",
+      body: "Fourteen-plus years of architecture, backend, data, and delivery work that the AI work is built on.",
+    },
+  ],
 };
+
+export type PillarId = "applied-ai" | "agentic-engineering" | "enterprise-engineering";
+
+export const PILLARS: {
+  id: PillarId;
+  number: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  focus: string[];
+  href: string;
+}[] = [
+  {
+    id: "applied-ai",
+    number: "01",
+    title: "Applied AI",
+    tagline: "Intelligent applications and RAG systems",
+    summary:
+      "Designing and building applications where retrieval, context, and language models do real work — from document ingestion through grounded response generation.",
+    focus: [
+      "Retrieval-augmented generation",
+      "LLM integration",
+      "Embeddings and semantic retrieval",
+      "Document ingestion and chunking",
+      "Context-aware applications",
+    ],
+    href: "/projects#applied-ai",
+  },
+  {
+    id: "agentic-engineering",
+    number: "02",
+    title: "Agentic Engineering",
+    tagline: "Better development experiences through agents",
+    summary:
+      "Structuring AI-assisted development so it is repeatable and verifiable: custom Skills, reusable Workflows, packaged Powers, and disciplined context management applied to legacy modernization.",
+    focus: [
+      "Custom agent Skills",
+      "Reusable Workflows",
+      "Packaged Powers",
+      "Coding agent orchestration",
+      "Legacy system modernization",
+      "Developer productivity",
+    ],
+    href: "/projects#agentic-engineering",
+  },
+  {
+    id: "enterprise-engineering",
+    number: "03",
+    title: "Enterprise Engineering",
+    tagline: "The foundation behind reliable AI applications",
+    summary:
+      "Fourteen-plus years of software architecture, backend and data engineering, ERP and FinTech delivery, and technical leadership — the discipline that keeps AI applications maintainable.",
+    focus: [
+      "Software architecture",
+      "Backend and API engineering",
+      "Database engineering",
+      "ERP and FinTech systems",
+      "Cloud infrastructure",
+      "Application modernization",
+    ],
+    href: "/projects#enterprise-engineering",
+  },
+];
+
+/**
+ * The agentic development loop. Stages describe how work is structured.
+ * Which Skill, Workflow, or Power supports which stage is added here only
+ * once specific artifacts are confirmed.
+ */
+export const AGENTIC_WORKFLOW: {
+  id: string;
+  step: string;
+  title: string;
+  /** One-line version used by the compact homepage loop */
+  short: string;
+  detail: string;
+  discipline: string;
+}[] = [
+  {
+    id: "understand",
+    step: "01",
+    title: "Understand the codebase",
+    short: "Read before you change",
+    detail:
+      "Read the system before changing it: architecture, dependencies, data flow, and the constraints that are not written down anywhere.",
+    discipline: "Context first",
+  },
+  {
+    id: "decompose",
+    step: "02",
+    title: "Break down requirements",
+    short: "Bounded units, explicit criteria",
+    detail:
+      "Turn a modernization goal into bounded units of work with explicit acceptance criteria, so each change is reviewable on its own.",
+    discipline: "Bounded scope",
+  },
+  {
+    id: "specify",
+    step: "03",
+    title: "Write the specification",
+    short: "The contract an agent executes",
+    detail:
+      "Write the specification an agent — or an engineer — will execute against: interfaces, edge cases, and what must not change.",
+    discipline: "Specification as contract",
+  },
+  {
+    id: "delegate",
+    step: "04",
+    title: "Delegate to coding agents",
+    short: "Scoped tasks with context attached",
+    detail:
+      "Hand agents well-scoped tasks with the right context attached, rather than open-ended prompts. Reusable instructions keep results consistent across tasks.",
+    discipline: "Context management",
+  },
+  {
+    id: "implement",
+    step: "05",
+    title: "Implement changes",
+    short: "Incremental, inside the running system",
+    detail:
+      "Apply changes incrementally inside the existing system, preserving behaviour that the business depends on.",
+    discipline: "Incremental change",
+  },
+  {
+    id: "validate",
+    step: "06",
+    title: "Run tests and validations",
+    short: "Tests and builds are the gate",
+    detail:
+      "Unit tests, integration tests, and builds are the gate. Generated code is a proposal until it passes verification.",
+    discipline: "Verification is the gate",
+  },
+  {
+    id: "review",
+    step: "07",
+    title: "Review and refine",
+    short: "Read the diff as an engineer",
+    detail:
+      "Read the diff as an engineer: correctness, maintainability, and fit with the surrounding system. Refine, or send it back with better context.",
+    discipline: "Engineering judgement",
+  },
+];
+
+/**
+ * Conceptual roles of the three reusable agent components.
+ * `illustrative: true` keeps the UI honest until real artifacts are supplied.
+ */
+export const TOOLKIT_LAYERS: {
+  id: "skill" | "workflow" | "power";
+  title: string;
+  role: string;
+  body: string;
+  question: string;
+}[] = [
+  {
+    id: "skill",
+    title: "Skill",
+    role: "Specialized task capability",
+    body: "Focused instructions that help an agent perform one narrow, repeatable task the way a competent engineer would.",
+    question: "How does an agent perform this specific task well?",
+  },
+  {
+    id: "workflow",
+    title: "Workflow",
+    role: "Multi-stage process",
+    body: "A structured sequence that carries a development task from analysis through implementation, verification, and review.",
+    question: "In what order, with what checkpoints, does this work happen?",
+  },
+  {
+    id: "power",
+    title: "Power",
+    role: "Packaged capability and context",
+    body: "Reusable capability bundled with the context an agent needs, so a team can apply it consistently without re-explaining the system.",
+    question: "What capability and context should always travel together?",
+  },
+];
+
+export const TOOLKIT_ILLUSTRATIVE = true;
 
 export const PROFILE = {
   years: "14+",
   philosophy:
-    "I've spent 14+ years turning business requirements into working software across ERP and FinTech. I optimize for delivery — clear communication, pragmatic technology choices, and code the next engineer can understand. I've led teams as Scrum Master, worked onsite and remote, and delivered projects on time and within budget across diverse business domains.",
+    "I understand systems before changing them, make changes verifiable, and leave code the next engineer can reason about. AI raises the cost of not having that judgement.",
   expertise: [
     {
-      area: "Full-Stack .NET Development",
-      note: "C#, ASP.NET Core, ASP.NET MVC, Entity Framework, SQL Server",
+      area: "Applied AI engineering",
+      note: "RAG pipelines, LLM integration, embeddings, semantic retrieval, prompt engineering",
     },
     {
-      area: "Frontend Engineering",
-      note: "React, Next.js, Bootstrap, JavaScript",
+      area: "Agentic development",
+      note: "Kiro Skills, Workflows, and Powers; structured agent delegation; legacy modernization",
     },
     {
-      area: "Backend & Data",
-      note: "REST APIs, stored procedures, complex queries, reporting",
+      area: "Backend engineering",
+      note: "C#, ASP.NET Core, ASP.NET MVC, Entity Framework, REST APIs",
     },
     {
-      area: "Java & Spring",
+      area: "Frontend engineering",
+      note: "React, Next.js, JavaScript",
+    },
+    {
+      area: "Data engineering",
+      note: "SQL Server, stored procedures, complex queries, reporting",
+    },
+    {
+      area: "Java and Spring",
       note: "Spring MVC, Spring Boot, core banking systems",
     },
     {
-      area: "Cloud & DevOps",
-      note: "Azure migration, AWS, Docker, CI/CD with GitHub Actions",
+      area: "Cloud and delivery",
+      note: "Azure, AWS, Docker, Git, GitHub Actions, CI/CD",
     },
-    {
-      area: "Process & Leadership",
-      note: "Agile, Scrum Master, CMMI Level 5, team management",
-    },
-  ],
-  systems: [
-    "ERP systems",
-    "FinTech & microfinance solutions",
-    "Core banking platforms",
-    "Law-enforcement analytics tools",
-    "Company websites & dashboards",
   ],
 };
 
-export const SKILLS: { category: string; items: string[] }[] = [
+/**
+ * Technology presentation. Grouped by how the technology is used.
+ * No proficiency scores, no percentages, no invented metrics.
+ */
+export const TECH_GROUPS: {
+  id: string;
+  category: string;
+  intent: string;
+  items: { name: string; note: string }[];
+}[] = [
   {
-    category: "Languages",
-    items: ["C#", "JavaScript", "Java", "SQL"],
+    id: "ai-application",
+    category: "AI Application Engineering",
+    intent: "What I build intelligent applications with.",
+    items: [
+      { name: "RAG", note: "Ingestion, chunking, retrieval, grounded generation" },
+      { name: "LLM integration", note: "Calling language models from application code" },
+      { name: "Embeddings", note: "Vector representations for semantic search" },
+      { name: "Semantic retrieval", note: "Relevance-based context selection" },
+      { name: "Prompt engineering", note: "Structured instructions and output shaping" },
+    ],
   },
   {
-    category: ".NET",
-    items: ["ASP.NET Core", "ASP.NET MVC", "Entity Framework", "WebForms"],
+    id: "agentic-development",
+    category: "Agentic Development",
+    intent: "How I work with coding agents.",
+    items: [
+      { name: "Kiro", note: "Agentic coding, legacy modernization, custom capabilities" },
+      { name: "Command Code", note: "Agentic coding and workflow tooling" },
+      { name: "GitHub Copilot", note: "AI-assisted development" },
+      { name: "Codex", note: "AI-assisted development" },
+      { name: "Custom Skills", note: "Reusable instructions for specialized agent tasks" },
+      { name: "Workflows", note: "Structured multi-stage development processes" },
+      { name: "Powers", note: "Packaged capability and context for agents" },
+    ],
   },
   {
-    category: "Frontend",
-    items: ["React", "Next.js", "Bootstrap"],
-  },
-  {
-    category: "Data",
-    items: ["SQL Server", "Stored Procedures", "Complex Queries", "Reporting"],
-  },
-  {
-    category: "Java",
-    items: ["Spring MVC", "Spring Boot"],
-  },
-  {
-    category: "Cloud & Infra",
-    items: ["Azure", "AWS", "Docker", "CI/CD with GitHub Actions", "Git"],
-  },
-  {
-    category: "Process",
-    items: ["Agile", "Scrum", "CMMI", "Project Management"],
+    id: "software-engineering",
+    category: "Software Engineering",
+    intent: "The foundation the AI work runs on.",
+    items: [
+      { name: "C#", note: "Primary backend language" },
+      { name: "ASP.NET Core", note: "APIs and application backends" },
+      { name: "ASP.NET MVC", note: "Existing systems and modernization source" },
+      { name: "Entity Framework", note: "Data access" },
+      { name: "React", note: "Frontend applications" },
+      { name: "Next.js", note: "Web platforms" },
+      { name: "JavaScript", note: "Frontend and scripting" },
+      { name: "SQL Server", note: "Stored procedures, complex queries, reporting" },
+      { name: "Java", note: "Core banking systems" },
+      { name: "Spring", note: "Spring MVC and Spring Boot" },
+      { name: "Azure", note: "Cloud migration and services" },
+      { name: "AWS", note: "Cloud infrastructure" },
+      { name: "Docker", note: "Containerized delivery" },
+      { name: "Git", note: "Version control" },
+      { name: "GitHub Actions", note: "CI/CD pipelines" },
+    ],
   },
 ];
 
-export const PRINCIPLES = [
+export const LAB_CATEGORIES: { id: string; label: string; description: string }[] = [
   {
-    title: "Deliver, then refine",
-    body: "Projects succeed when they ship. I break work into increments that reach production, then improve continuously — the approach I've used to deliver on time and within budget across ERP and FinTech.",
+    id: "rag-experiments",
+    label: "RAG Experiments",
+    description: "Retrieval quality, chunking, and context construction.",
   },
   {
-    title: "Modernize without breaking",
-    body: "I've moved production systems from ASP.NET WebForms and MVC to ASP.NET Core and React while keeping the business running — seamless integration beats a big-bang rewrite.",
+    id: "agentic-workflows",
+    label: "Agentic Workflows",
+    description: "Structured development processes with coding agents.",
   },
   {
-    title: "Quality is built in",
-    body: "Comprehensive unit tests with NUnit, integration tests with Selenium, and a process discipline that earned CMMI Level 5 compliance.",
+    id: "ai-developer-tools",
+    label: "AI Developer Tools",
+    description: "Tooling that improves how software gets written.",
   },
   {
-    title: "Data first",
-    body: "Well-designed stored procedures and carefully tuned queries are the backbone of reporting-heavy systems. I write SQL that scales with the business.",
+    id: "llm-applications",
+    label: "LLM Applications",
+    description: "Applications built around language model capabilities.",
   },
   {
-    title: "Lead by enabling",
-    body: "As Scrum Master and team lead, my job is to remove blockers and keep collaboration efficient — successful delivery is a team outcome.",
+    id: "intelligent-automation",
+    label: "Intelligent Automation",
+    description: "Automating multi-step work with AI in the loop.",
   },
   {
-    title: "Keep learning",
-    body: "From Java Spring to Next.js to Azure — I've repeatedly picked up new stacks and put them to work in production. Adaptability is a skill I practice deliberately.",
+    id: "coding-agent-experiments",
+    label: "Coding Agent Experiments",
+    description: "Explorations in agent behaviour, context, and delegation.",
   },
 ];
+
+export const LAB_KINDS = [
+  "Professional Project",
+  "Personal Project",
+  "Prototype",
+  "Experiment",
+  "Research / Learning",
+] as const;
 
 export const EXPERIENCE = [
   {
@@ -216,12 +465,14 @@ export const EDUCATION = [
   },
 ];
 
+/** Completed coursework — not a certification. */
 export const COURSES = [
   {
     title: "Project Management Professionals (PMP)® Exam Preparation Course",
     provider: "PMaspire",
     period: "Aug 2021",
     location: "Dhaka, Bangladesh",
+    note: "Exam preparation course — not a certification",
   },
 ];
 
@@ -242,3 +493,5 @@ export const SOCIALS = [
   },
   { name: "Email", url: "mailto:bappi.sust@gmail.com", icon: "mail" },
 ];
+
+export const EMAIL = "bappi.sust@gmail.com";

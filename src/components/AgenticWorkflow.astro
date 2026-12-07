@@ -1,0 +1,204 @@
+---
+import { AGENTIC_WORKFLOW, TOOLKIT_LAYERS, TOOLKIT_ILLUSTRATIVE } from '../config';
+---
+
+<div class="workflow">
+  <ol class="stages">
+    {
+      AGENTIC_WORKFLOW.map((stage) => (
+        <li class="stage">
+          <span class="num mono">{stage.step}</span>
+          <div class="body">
+            <h3>{stage.title}</h3>
+            <p class="muted">{stage.detail}</p>
+            <span class="chip mono">{stage.discipline}</span>
+          </div>
+        </li>
+      ))
+    }
+    <li class="loop">
+      <span class="num mono" aria-hidden="true">↺</span>
+      <div class="body">
+        <h3>Context feeds the next task</h3>
+        <p class="muted">
+          What verification and review reveal becomes context for the next unit of work —
+          which is why reusable instructions and specifications compound instead of being
+          rewritten each time.
+        </p>
+      </div>
+    </li>
+  </ol>
+
+  <aside class="toolkit card">
+    <h3 class="mono">Reusable agent capabilities</h3>
+    <ul>
+      {
+        TOOLKIT_LAYERS.map((layer) => (
+          <li>
+            <span class="layer-title">{layer.title}</span>
+            <span class="layer-role mono">{layer.role}</span>
+            <p class="muted">{layer.body}</p>
+            <p class="question">{layer.question}</p>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      TOOLKIT_ILLUSTRATIVE && (
+        <p class="pending">
+          Which capability supports which stage is pending confirmation. The roles above
+          describe how the components work, not specific implemented artifacts.
+        </p>
+      )
+    }
+  </aside>
+</div>
+
+<style>
+  .workflow {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    border-left: 1px solid var(--border-strong);
+  }
+  .stage,
+  .loop {
+    position: relative;
+    padding: 0 0 1.75rem 2rem;
+  }
+  .loop {
+    padding-bottom: 0;
+  }
+  .num {
+    position: absolute;
+    left: -1.05rem;
+    top: 0.15rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    font-size: var(--step--2);
+  }
+  .loop .num {
+    color: var(--text-faint);
+  }
+  .stage::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 2.3rem;
+    bottom: 0.4rem;
+    width: 1px;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--accent) 0 3px,
+      transparent 3px 9px
+    );
+    opacity: 0.35;
+  }
+  .stage:last-of-type::after {
+    display: none;
+  }
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .body p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 56ch;
+  }
+  .chip {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: var(--step--2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+
+  .toolkit {
+    position: sticky;
+    top: 5.5rem;
+    padding: 1.5rem;
+  }
+  .toolkit h3 {
+    margin: 0 0 1.1rem;
+    font-size: var(--step--2);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .toolkit ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .toolkit li {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .toolkit li:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+  .layer-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .layer-role {
+    font-size: var(--step--2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .toolkit p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .question {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .pending {
+    margin-top: 1.25rem !important;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(240, 217, 160, 0.4);
+    color: #e9dcb8 !important;
+    font-size: 0.8rem !important;
+  }
+
+  @media (max-width: 960px) {
+    .workflow {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .toolkit {
+      position: static;
+    }
+  }
+</style>

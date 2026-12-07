@@ -7,7 +7,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="mono code">ERR 404 · route not resolved</p>
     <h1>This page doesn't exist.</h1>
     <p class="muted">The resource you requested was not found on this server.</p>
-    <a class="btn" href="/">Back to index</a>
+    <div class="links">
+      <a class="btn" href="/">Back to index</a>
+      <a class="btn secondary" href="/projects">Browse work</a>
+    </div>
   </div>
 </BaseLayout>
 
@@ -22,15 +25,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   .code {
     color: var(--accent);
-    font-size: 0.8rem;
+    font-size: var(--step--2);
     background: var(--accent-dim);
     border: 1px solid var(--border);
     padding: 0.3rem 0.8rem;
     border-radius: 4px;
   }
   h1 {
-    font-size: 2.2rem;
+    font-size: var(--step-4);
     margin: 0;
   }
-  .muted { margin: 0; }
+  .muted {
+    margin: 0;
+  }
+  .links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.75rem;
+  }
 </style>

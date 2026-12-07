@@ -1,0 +1,134 @@
+---
+interface Project {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  id?: string;
+  index?: string;
+  years: string;
+  projects: Project[];
+  tech: string[];
+  accent?: 'mint' | 'teal' | 'cyan' | 'violet' | 'warm';
+}
+
+const { id, index, years, projects, tech, accent = 'violet' } = Astro.props;
+---
+
+<section class="foundation reveal" id={id} data-accent={accent}>
+  <div class="hairline"></div>
+
+  <p class="eyebrow">{index ? `${index} · ` : ''}Foundation</p>
+
+  <div class="grid">
+    <div class="left">
+      <h2>
+        <span class="index-num big">{years}</span>
+        <span class="unit">years of enterprise engineering</span>
+      </h2>
+      <p class="muted">
+        ERP, FinTech, core banking, and analytics — the systems the AI work is built on.
+      </p>
+    </div>
+
+    <div class="right">
+      <ul class="links">
+        {
+          projects.map((p) => (
+            <li>
+              <a href={`/projects/${p.id}/`}>{p.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="chips">
+        {tech.map((t) => <li>{t}</li>)}
+      </ul>
+
+      <a class="more mono" href="/resume">Full experience →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .foundation {
+    margin-top: var(--space-9);
+    scroll-margin-top: 5rem;
+  }
+  .eyebrow {
+    margin-top: 1.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  h2 {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: var(--step-2);
+  }
+  .index-num.big {
+    font-size: var(--step-6);
+    -webkit-text-stroke-color: var(--cyan);
+  }
+  .unit {
+    color: var(--text);
+  }
+  .left p {
+    margin: 1rem 0 0;
+    max-width: 40ch;
+    font-size: 0.95rem;
+  }
+
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .links li {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .links a {
+    display: block;
+    padding: 0.85rem 0;
+    color: var(--text);
+    font-size: 0.95rem;
+    transition:
+      color var(--dur-fast) ease,
+      padding var(--dur) var(--ease);
+  }
+  .links a:hover {
+    color: var(--cyan);
+    padding-left: 0.5rem;
+  }
+  .chips {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+  .more {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: var(--step--2);
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

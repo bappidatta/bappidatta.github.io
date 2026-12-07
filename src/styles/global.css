@@ -1,79 +1,108 @@
 /* ============================================================
-   DESIGN SYSTEM — dark-first, technical, premium
+   DESIGN SYSTEM — bold computational futurism, dark only
+   Token names are preserved from earlier iterations so existing
+   component styles keep working against the new palette.
    ============================================================ */
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Dark is the default aesthetic */
   color-scheme: dark;
 
-  /* Surfaces */
-  --bg: #0a0c10;
-  --bg-soft: #0f1218;
-  --card: #12151c;
-  --card-raised: #161a23;
-  --code-bg: #0d1017;
+  /* Surfaces — slightly bluer so the accents pop */
+  --void: #04070d;
+  --bg: #060a12;
+  --bg-soft: #0d1622;
+  --card: #0d1622;
+  --card-raised: #13202f;
+  --surface: #13202f;
+  --code-bg: #0d1622;
 
   /* Text */
-  --text: #e9edf4;
-  --text-muted: #8b93a3;
-  --text-faint: #5b6272;
+  --text: #f1f7fa;
+  --text-muted: #a4b8c8;
+  --text-faint: #718795;
 
-  /* Accent — controlled, single hue family */
-  --accent: #5e8bff;
-  --accent-hover: #7aa1ff;
-  --accent-dim: rgba(94, 139, 255, 0.14);
-  --accent-glow: rgba(94, 139, 255, 0.25);
+  /* Accents — vivid mint / teal / cyan with violet for range */
+  --mint: #4dffc3;
+  --teal: #12e0b0;
+  --cyan: #1fd4f2;
+  --violet: #9b7bff;
+  --warm: #ffc24d;
+  --accent: #12e0b0;
+  --accent-hover: #4dffc3;
+  --accent-dim: rgba(18, 224, 176, 0.12);
+  --accent-glow: rgba(18, 224, 176, 0.28);
+  --cyan-dim: rgba(31, 212, 242, 0.12);
+  --violet-dim: rgba(155, 123, 255, 0.14);
 
-  /* Semantic */
-  --green: #3ecf8e;
-  --green-dim: rgba(62, 207, 142, 0.12);
+  /* Semantic — kept for existing consumers */
+  --green: #4dffc3;
+  --green-dim: rgba(77, 255, 195, 0.14);
 
-  /* Lines & depth */
-  --border: #1f2430;
-  --border-strong: #2a3040;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.45);
+  /* Architecture layers */
+  --layer-app: #1fd4f2;
+  --layer-agent: #12e0b0;
+  --layer-knowledge: #4dffc3;
+  --layer-infra: #9b7bff;
+
+  /* Light fields */
+  --aurora-1: rgba(18, 224, 176, 0.22);
+  --aurora-2: rgba(31, 212, 242, 0.18);
+  --aurora-3: rgba(155, 123, 255, 0.16);
+  --glow-sm: 0 0 12px rgba(18, 224, 176, 0.25);
+  --glow-md: 0 0 28px rgba(18, 224, 176, 0.3);
+  --glow-lg: 0 0 60px rgba(18, 224, 176, 0.35);
+
+  /* Lines & depth — tinted toward cyan */
+  --border: #1c3448;
+  --border-strong: #2a5370;
+  --hairline: rgba(140, 230, 255, 0.13);
+  --grid-line: rgba(34, 70, 100, 0.5);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 
   /* Geometry */
   --radius: 10px;
   --radius-sm: 6px;
+  --radius-lg: 16px;
   --max-width: 1120px;
 
   /* Type */
   --font-sans:
     "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", var(--font-sans);
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
+  /* Fluid type scale */
+  --step--2: 0.72rem;
+  --step--1: 0.82rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: clamp(1.3rem, 1.9vw, 1.6rem);
+  --step-3: clamp(1.6rem, 2.6vw, 2.1rem);
+  --step-4: clamp(2rem, 4.2vw, 3rem);
+  --step-5: clamp(2.8rem, 7vw, 5.2rem);
+  --step-6: clamp(3.4rem, 9vw, 7rem);
+
+  /* Rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5.5rem;
+  --space-9: 8rem;
+
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
   --dur: 250ms;
-}
-
-/* Light theme — same system, inverted with care */
-:root.light {
-  color-scheme: light;
-  --bg: #fafbfd;
-  --bg-soft: #f2f4f8;
-  --card: #ffffff;
-  --card-raised: #ffffff;
-  --code-bg: #f0f2f6;
-  --text: #14181f;
-  --text-muted: #5a6272;
-  --text-faint: #8a91a0;
-  --accent: #3b63f5;
-  --accent-hover: #2f52d9;
-  --accent-dim: rgba(59, 99, 245, 0.09);
-  --accent-glow: rgba(59, 99, 245, 0.18);
-  --green: #1d9e63;
-  --green-dim: rgba(29, 158, 99, 0.1);
-  --border: #e3e7ee;
-  --border-strong: #d2d8e2;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
-  --shadow-lg:
-    0 2px 4px rgba(16, 24, 40, 0.06), 0 16px 48px rgba(16, 24, 40, 0.1);
+  --dur-slow: 600ms;
+  --dur-slower: 900ms;
 }
 
 /* ---------- Base ---------- */
@@ -89,57 +118,74 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: var(--step-0);
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition:
-    background var(--dur) ease,
-    color var(--dur) ease;
 }
 
-/* Subtle technical background: grid + radial glow, fixed so it stays calm */
+/* Computational grid — reads as depth, not texture */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   background:
-    radial-gradient(
-      ellipse 80% 50% at 50% -10%,
-      var(--accent-dim),
-      transparent 70%
-    ),
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size:
-    100% 100%,
-    56px 56px,
-    56px 56px;
-  opacity: 0.35;
+    64px 64px,
+    64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 25%,
+    #000 20%,
+    transparent 85%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 25%,
+    #000 20%,
+    transparent 85%
+  );
+  opacity: 0.5;
   pointer-events: none;
 }
 
 main {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 5rem;
+  padding: var(--space-6) var(--space-5) var(--space-9);
 }
 
 ::selection {
   background: var(--accent-glow);
+  color: var(--text);
 }
 
 h1,
 h2,
 h3,
 h4 {
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 650;
+  font-family: var(--font-display);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Editorial accent — one or two words per heading */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--mint);
 }
 
 a {
@@ -158,6 +204,36 @@ a:hover {
   border-radius: 4px;
 }
 
+/* ---------- Accessibility helpers ---------- */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-size: var(--step--1);
+}
+
+.skip:focus {
+  left: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Typography helpers ---------- */
 .mono {
   font-family: var(--font-mono);
@@ -167,61 +243,238 @@ a:hover {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--step--2);
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 0 0 0.75rem;
+  color: var(--section-accent, var(--text-faint));
+  margin: 0 0 0.85rem;
 }
 
 .eyebrow::before {
   content: "";
-  width: 20px;
+  width: 22px;
   height: 1px;
-  background: var(--accent);
+  background: var(--section-accent, var(--accent));
 }
 
 .muted {
   color: var(--text-muted);
 }
 
+.lead {
+  font-size: var(--step-1);
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0;
+}
+
+/* Per-section accent hue */
+[data-accent='mint'] {
+  --section-accent: var(--mint);
+}
+[data-accent='teal'] {
+  --section-accent: var(--teal);
+}
+[data-accent='cyan'] {
+  --section-accent: var(--cyan);
+}
+[data-accent='violet'] {
+  --section-accent: var(--violet);
+}
+[data-accent='warm'] {
+  --section-accent: var(--warm);
+}
+
+/* Gradient text — used sparingly on one word per heading */
+.gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--mint),
+    var(--cyan) 55%,
+    var(--violet)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Ambient colour field — gives the whole page a wash of colour */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 10% 6%, var(--aurora-1), transparent 70%),
+    radial-gradient(45% 40% at 90% 24%, var(--aurora-2), transparent 70%),
+    radial-gradient(50% 45% at 22% 88%, var(--aurora-3), transparent 72%),
+    radial-gradient(40% 35% at 86% 82%, var(--aurora-1), transparent 70%);
+  opacity: 0.6;
+}
+
 .section {
-  margin-top: 5.5rem;
+  position: relative;
+  margin-top: var(--space-9);
+  scroll-margin-top: 5rem;
+}
+
+/* Coloured light bloom behind each section header.
+   `closest-side` guarantees the gradient reaches transparent exactly at every
+   box edge, so the bloom can never show a rectangular boundary. */
+.section::before,
+.foundation::before,
+.about::before {
+  content: "";
+  position: absolute;
+  top: -4rem;
+  left: -6%;
+  width: 55%;
+  height: 20rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--section-accent, var(--accent)) 18%, transparent),
+    transparent
+  );
 }
 
 .section > h2 {
-  font-size: 1.6rem;
+  font-size: var(--step-3);
   margin: 0 0 1.25rem;
+}
+
+/* ---------- Futurist primitives ---------- */
+
+/* Hairline — the default separator, with end ticks */
+.hairline {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--section-accent, var(--teal)),
+    var(--cyan) 55%,
+    var(--violet)
+  );
+  opacity: 0.6;
+}
+
+.hairline::before,
+.hairline::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--border-strong);
+}
+
+.hairline::before {
+  left: 0;
+}
+
+.hairline::after {
+  right: 0;
+}
+
+/* Outlined numerals for section and work indices */
+.index-num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px
+    color-mix(in srgb, var(--section-accent, var(--cyan)) 55%, transparent);
+  transition:
+    -webkit-text-stroke-color var(--dur) ease,
+    color var(--dur) ease;
+}
+
+/* Open rows — replaces card boxes for lists */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.rows > li {
+  border-bottom: 1px solid var(--hairline);
+  padding: 1.15rem 0;
+}
+
+/* Scroll progress hairline */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(
+    90deg,
+    var(--mint),
+    var(--cyan) 55%,
+    var(--violet)
+  );
+  box-shadow: var(--glow-sm);
+  pointer-events: none;
+}
+
+/* ---------- Kinetic headings ---------- */
+.kinetic .word {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  vertical-align: bottom;
+}
+
+.kinetic .word > span {
+  display: inline-block;
+}
+
+.js .kinetic .word > span {
+  transform: translateY(115%);
+  transition: transform var(--dur-slower) var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.js .kinetic.visible .word > span {
+  transform: none;
 }
 
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.75rem 1.4rem;
   border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: #fff;
+  background: linear-gradient(100deg, var(--mint), var(--teal) 60%, var(--cyan));
+  color: #04120e;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--step--1);
   border: 1px solid transparent;
   cursor: pointer;
-  box-shadow: 0 0 0 0 var(--accent-glow);
+  box-shadow: var(--glow-sm);
   transition:
-    background var(--dur-fast) ease,
+    filter var(--dur-fast) ease,
     box-shadow var(--dur) var(--ease),
-    transform var(--dur-fast) var(--ease);
+    border-color var(--dur-fast) ease;
 }
 
 .btn:hover {
-  background: var(--accent-hover);
-  color: #fff;
-  box-shadow: 0 4px 24px var(--accent-glow);
-  transform: translateY(-1px);
+  color: #04120e;
+  filter: brightness(1.08);
+  box-shadow: var(--glow-md);
 }
 
 .btn.secondary {
@@ -231,98 +484,240 @@ a:hover {
 }
 
 .btn.secondary:hover {
-  background: var(--card-raised);
+  background: var(--surface);
   color: var(--text);
   border-color: var(--accent);
   box-shadow: none;
 }
 
-/* ---------- Cards ---------- */
+.btn.ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  padding: 0.75rem 0.9rem;
+}
+
+.btn.ghost:hover {
+  color: var(--text);
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---------- Cards — reserved for tiles, diagram frames, channels ---------- */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: var(--space-5);
   box-shadow: var(--shadow);
   transition:
     border-color var(--dur) ease,
-    box-shadow var(--dur) ease,
-    transform var(--dur) var(--ease);
+    background var(--dur) ease;
 }
 
 .card.interactive:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--card-raised);
 }
 
 /* ---------- Tags / badges ---------- */
 .tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--step--2);
   padding: 0.2rem 0.6rem;
   border-radius: 4px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--section-accent, var(--accent)) 8%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--section-accent, var(--accent)) 28%, transparent);
   color: var(--text-muted);
   white-space: nowrap;
 }
 
-.status-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 8px var(--green);
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-faint);
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+
+.badge[data-pillar="applied-ai"] {
+  color: var(--mint);
+  border-color: rgba(77, 255, 195, 0.35);
+  background: rgba(77, 255, 195, 0.08);
+}
+
+.badge[data-pillar="agentic-engineering"] {
+  color: var(--teal);
+  border-color: rgba(18, 224, 176, 0.35);
+  background: rgba(18, 224, 176, 0.08);
+}
+
+.badge[data-pillar="enterprise-engineering"] {
+  color: var(--cyan);
+  border-color: rgba(31, 212, 242, 0.35);
+  background: rgba(31, 212, 242, 0.08);
+}
+
+.badge.review {
+  color: #c9b98a;
+  border-color: rgba(201, 185, 138, 0.3);
+  background: transparent;
+}
+
+/* ---------- Review markers — quiet by design ---------- */
+.needs-input {
+  margin: 1.25rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 1px solid rgba(201, 185, 138, 0.4);
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+
+.needs-input p {
+  margin: 0;
+}
+
+.needs-input::before {
+  content: "needs input";
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9b98a;
+  margin-bottom: 0.3rem;
 }
 
 /* ---------- Scroll reveal ---------- */
-.reveal {
+/* Only hides content when JavaScript is available to reveal it again */
+.js .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
   transition:
-    opacity 0.5s var(--ease),
-    transform 0.5s var(--ease);
+    opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease);
+  transition-delay: var(--delay, 0ms);
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+/* ---------- Diagram primitives ---------- */
+.diagram {
+  --node-bg: var(--bg-soft);
+  --node-border: var(--border-strong);
+  --node-text: var(--text-muted);
+  --edge: var(--border-strong);
+  --edge-active: var(--accent);
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  font-family: var(--font-mono);
+}
+
+.diagram text {
+  font-family: var(--font-mono);
+  fill: var(--node-text);
+}
+
+.diagram .node rect,
+.diagram .node circle {
+  fill: var(--node-bg);
+  stroke: var(--node-border);
+  transition:
+    stroke var(--dur) ease,
+    fill var(--dur) ease;
+}
+
+/* Stages reveal in sequence once the figure scrolls into view */
+.js .diagram .node {
+  opacity: 0.4;
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    stroke var(--dur) ease,
+    fill var(--dur) ease;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+[data-stages].is-visible .diagram .node {
+  opacity: 1;
+}
+
+.diagram .node.active rect,
+.diagram .node.active circle {
+  stroke: var(--edge-active);
+  fill: var(--surface);
+}
+
+.diagram .edge {
+  stroke: var(--edge);
+  fill: none;
+  transition: stroke var(--dur) ease;
+}
+
+.diagram .edge.active {
+  stroke: var(--edge-active);
+}
+
+/* Data flow only animates while the figure is on screen */
+.diagram .flow {
+  stroke: var(--edge-active);
+  fill: none;
+  stroke-dasharray: 4 10;
+  opacity: 0;
+}
+
+[data-stages].is-visible .diagram .flow {
+  opacity: 0.9;
+  animation: flow 2.4s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -28;
   }
 }
 
-/* ---------- Prose (blog posts) ---------- */
+/* ---------- Prose (blog posts, case studies) ---------- */
 .prose {
   line-height: 1.75;
+  max-width: 68ch;
 }
 .prose h2 {
-  margin-top: 2.25rem;
-  font-size: 1.4rem;
+  margin-top: 2.5rem;
+  font-size: var(--step-2);
 }
 .prose h3 {
   margin-top: 1.75rem;
-  font-size: 1.15rem;
+  font-size: var(--step-1);
 }
 .prose p {
   margin: 1rem 0;
+  color: var(--text-muted);
+}
+.prose ul,
+.prose ol {
+  color: var(--text-muted);
+  padding-left: 1.25rem;
+}
+.prose li {
+  margin: 0.4rem 0;
+}
+.prose li::marker {
+  color: var(--accent);
 }
 .prose pre {
   background: var(--code-bg);
@@ -330,7 +725,7 @@ a:hover {
   padding: 1rem 1.25rem;
   border-radius: var(--radius);
   overflow-x: auto;
-  font-size: 0.875rem;
+  font-size: var(--step--1);
   line-height: 1.6;
 }
 .prose code {
@@ -353,4 +748,30 @@ a:hover {
   margin: 1.25rem 0;
   padding: 0.25rem 0 0.25rem 1.25rem;
   color: var(--text-muted);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js .kinetic .word > span {
+    transform: none;
+    transition: none;
+  }
+  .diagram .flow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

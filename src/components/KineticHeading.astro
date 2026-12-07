@@ -1,0 +1,35 @@
+---
+interface Props {
+  text: string;
+  /** Word to render in the editorial serif accent */
+  serif?: string;
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+  id?: string;
+}
+
+const { text, serif, as: Tag = 'h2', class: className, id } = Astro.props;
+const words = text.split(' ');
+const plain = (w: string) => w.replace(/[.,!?]/g, '');
+---
+
+<Tag class:list={['kinetic', className]} id={id} aria-label={text}>
+  {
+    words.map((word, i) => (
+      <>
+        {i > 0 && ' '}
+        <span class="word" aria-hidden="true" style={`--i:${i}`}>
+          <span>
+            {serif && plain(word) === serif ? <span class="serif">{word}</span> : word}
+          </span>
+        </span>
+      </>
+    ))
+  }
+</Tag>
+
+<style>
+  .kinetic {
+    margin: 0;
+  }
+</style>

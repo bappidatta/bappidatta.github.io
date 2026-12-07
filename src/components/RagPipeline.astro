@@ -1,0 +1,118 @@
+---
+const box = { w: 150, h: 52 };
+const nodes = [
+  { id: 'docs', label: 'Documents', x: 40, y: 60, lane: 'ingest', i: 0 },
+  { id: 'chunk', label: 'Extract & chunk', x: 240, y: 60, lane: 'ingest', i: 1 },
+  { id: 'embed', label: 'Embed', x: 440, y: 60, lane: 'ingest', i: 2 },
+  { id: 'store', label: 'Vector store', x: 640, y: 60, lane: 'ingest', i: 3 },
+  { id: 'question', label: 'Question', x: 40, y: 290, lane: 'query', i: 4 },
+  { id: 'qembed', label: 'Embed query', x: 240, y: 290, lane: 'query', i: 5 },
+  { id: 'retrieve', label: 'Semantic retrieval', x: 440, y: 290, lane: 'query', i: 6 },
+  { id: 'context', label: 'Context assembly', x: 640, y: 290, lane: 'query', i: 7 },
+  { id: 'generate', label: 'Grounded generation', x: 840, y: 290, lane: 'query', i: 8 },
+];
+
+const mid = (n: (typeof nodes)[number]) => n.x + box.w / 2;
+const right = (n: (typeof nodes)[number]) => n.x + box.w;
+const left = (n: (typeof nodes)[number]) => n.x;
+const cy = (n: (typeof nodes)[number]) => n.y + box.h / 2;
+
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+---
+
+<svg
+  class="diagram"
+  viewBox="0 0 1040 470"
+  role="img"
+  aria-labelledby="rag-title rag-desc"
+>
+  <title id="rag-title">RAG system architecture</title>
+  <desc id="rag-desc">
+    Two lanes. Ingestion: documents are extracted and chunked, embedded, and stored in a
+    vector store. Query: the question is embedded, semantically retrieved against the
+    vector store, assembled into context, and used for grounded generation. An evaluation
+    loop feeds results back into retrieval.
+  </desc>
+
+  <defs>
+    <marker
+      id="rag-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--border-strong)" />
+    </marker>
+  </defs>
+
+  <text class="lane" x="40" y="34">Ingestion</text>
+  <text class="lane" x="40" y="264">Query &amp; generation</text>
+
+  <g class="edges" marker-end="url(#rag-arrow)">
+    <path class="edge" d={`M${right(byId.docs)} ${cy(byId.docs)} H${left(byId.chunk)}`} />
+    <path class="edge" d={`M${right(byId.chunk)} ${cy(byId.chunk)} H${left(byId.embed)}`} />
+    <path class="edge" d={`M${right(byId.embed)} ${cy(byId.embed)} H${left(byId.store)}`} />
+    <path class="edge" d={`M${right(byId.question)} ${cy(byId.question)} H${left(byId.qembed)}`} />
+    <path class="edge" d={`M${right(byId.qembed)} ${cy(byId.qembed)} H${left(byId.retrieve)}`} />
+    <path class="edge" d={`M${right(byId.retrieve)} ${cy(byId.retrieve)} H${left(byId.context)}`} />
+    <path class="edge" d={`M${right(byId.context)} ${cy(byId.context)} H${left(byId.generate)}`} />
+    <path
+      class="edge"
+      d={`M${mid(byId.store)} ${byId.store.y + box.h} V180 H${mid(byId.retrieve)} V${byId.retrieve.y}`}
+    />
+    <path
+      class="edge dashed"
+      d={`M${mid(byId.generate)} ${byId.generate.y + box.h} V410 H${mid(byId.retrieve)} V${byId.retrieve.y + box.h}`}
+    />
+  </g>
+
+  <g class="flows">
+    <path class="flow" d={`M${right(byId.docs)} ${cy(byId.docs)} H${left(byId.chunk)}`} />
+    <path class="flow" d={`M${right(byId.chunk)} ${cy(byId.chunk)} H${left(byId.embed)}`} />
+    <path class="flow" d={`M${right(byId.embed)} ${cy(byId.embed)} H${left(byId.store)}`} />
+    <path class="flow" d={`M${right(byId.question)} ${cy(byId.question)} H${left(byId.qembed)}`} />
+    <path class="flow" d={`M${right(byId.qembed)} ${cy(byId.qembed)} H${left(byId.retrieve)}`} />
+    <path class="flow" d={`M${right(byId.retrieve)} ${cy(byId.retrieve)} H${left(byId.context)}`} />
+    <path class="flow" d={`M${right(byId.context)} ${cy(byId.context)} H${left(byId.generate)}`} />
+    <path
+      class="flow"
+      d={`M${mid(byId.store)} ${byId.store.y + box.h} V180 H${mid(byId.retrieve)} V${byId.retrieve.y}`}
+    />
+  </g>
+
+  <text class="note" x={mid(byId.retrieve) + 30} y="200">retrieved chunks</text>
+  <text class="note" x={mid(byId.generate) - 20} y="432" text-anchor="middle">
+    evaluation &amp; retrieval quality
+  </text>
+
+  {
+    nodes.map((n) => (
+      <g class="node" style={`--i:${n.i}`}>
+        <rect x={n.x} y={n.y} width={box.w} height={box.h} rx="8" />
+        <text x={mid(n)} y={n.y + 32} text-anchor="middle">{n.label}</text>
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .lane {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--text-faint);
+  }
+  .note {
+    font-size: 11px;
+    fill: var(--text-faint);
+  }
+  text {
+    font-size: 12.5px;
+  }
+  .edge.dashed {
+    stroke-dasharray: 3 5;
+  }
+</style>

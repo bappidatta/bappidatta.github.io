@@ -1,0 +1,74 @@
+---
+interface Props {
+  title: string;
+  caption?: string;
+  /** Accessible name for the figure */
+  label?: string;
+}
+
+const { title, caption, label } = Astro.props;
+---
+
+<figure class="diagram-figure reveal" aria-label={label ?? title}>
+  <div class="frame" data-stages>
+    <slot />
+  </div>
+  <figcaption>
+    <span class="title mono">{title}</span>
+    {caption && <span class="caption">{caption}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .diagram-figure {
+    margin: 2rem 0;
+  }
+  .frame {
+    background:
+      radial-gradient(
+        ellipse 80% 60% at 50% 0%,
+        var(--accent-dim),
+        transparent 70%
+      ),
+      var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    overflow-x: auto;
+  }
+  figcaption {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: baseline;
+    font-size: var(--step--1);
+  }
+  .title {
+    color: var(--text-faint);
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .caption {
+    color: var(--text-faint);
+  }
+</style>
+
+<script>
+  const frames = document.querySelectorAll<HTMLElement>('[data-stages]');
+  if (frames.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px' }
+    );
+    frames.forEach((f) => io.observe(f));
+  }
+</script>

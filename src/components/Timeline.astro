@@ -1,0 +1,144 @@
+---
+import type { EXPERIENCE } from '../config';
+
+type Job = (typeof EXPERIENCE)[number];
+
+interface Props {
+  jobs: Job[];
+  compact?: boolean;
+}
+
+const { jobs, compact = false } = Astro.props;
+---
+
+<ol class:list={['timeline', { compact }]}>
+  {
+    jobs.map((job) => (
+      <li class="entry">
+        <span class="marker" aria-hidden="true" />
+        <div class="entry-card">
+          <div class="row">
+            <h3>
+              {job.role} <span class="muted">· {job.company}</span>
+            </h3>
+            <span class="period mono">{job.period}</span>
+          </div>
+          <p class="location mono muted">{job.location}</p>
+          <p class="summary muted">{job.summary}</p>
+          {!compact && (
+            <ul class="outcomes">
+              {job.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          )}
+          <div class="stack">
+            {job.stack.map((s) => (
+              <span>{s}</span>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .entry {
+    position: relative;
+    padding-left: 2.25rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .marker {
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: var(--glow-sm);
+  }
+  .entry::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1.4rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--border-strong);
+  }
+  .entry:last-child::before {
+    display: none;
+  }
+  .entry-card {
+    padding: 0;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  h3 .muted {
+    font-weight: 400;
+  }
+  .period {
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+  .summary {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+  .location {
+    margin: 0.25rem 0 0;
+    font-size: var(--step--2);
+  }
+  .outcomes {
+    margin: 1rem 0 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .outcomes li::marker {
+    color: var(--accent);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+  .compact .stack {
+    margin-top: 0.75rem;
+  }
+  @media (max-width: 600px) {
+    .entry {
+      padding-left: 1.5rem;
+    }
+  }
+</style>

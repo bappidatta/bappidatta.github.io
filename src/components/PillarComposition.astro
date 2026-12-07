@@ -1,0 +1,119 @@
+---
+import { PILLARS } from '../config';
+---
+
+<div class="pillars">
+  {
+    PILLARS.map((pillar) => (
+      <article class="pillar" data-pillar={pillar.id}>
+        <span class="index-num">{pillar.number}</span>
+        <h3>{pillar.title}</h3>
+        <p class="tagline">{pillar.tagline}</p>
+        <ul class="focus">
+          {pillar.focus.slice(0, 4).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <a class="link mono" href={pillar.href}>
+          Related work →
+        </a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .pillars {
+    display: flex;
+    border-top: 1px solid var(--hairline);
+  }
+  .pillar {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 2rem 1.75rem 0 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid var(--pillar-accent, var(--accent));
+    transition:
+      flex var(--dur-slow) var(--ease),
+      opacity var(--dur) ease;
+  }
+  .pillar[data-pillar='applied-ai'] {
+    --pillar-accent: var(--mint);
+  }
+  .pillar[data-pillar='agentic-engineering'] {
+    --pillar-accent: var(--teal);
+  }
+  .pillar[data-pillar='enterprise-engineering'] {
+    --pillar-accent: var(--violet);
+  }
+  .pillar:not(:first-child) {
+    padding-left: 1.75rem;
+    border-left: 1px solid var(--hairline);
+  }
+  .pillars:has(.pillar:hover) .pillar:not(:hover),
+  .pillars:has(.pillar:focus-within) .pillar:not(:focus-within) {
+    opacity: 0.4;
+  }
+  .pillar:hover,
+  .pillar:focus-within {
+    flex-grow: 1.45;
+  }
+  .index-num {
+    font-size: var(--step-3);
+    margin-bottom: 1.25rem;
+    -webkit-text-stroke-color: var(--pillar-accent, var(--accent));
+  }
+  h3 {
+    margin: 0;
+    font-size: var(--step-2);
+  }
+  .tagline {
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    color: var(--pillar-accent, var(--accent));
+  }
+  .focus {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+  .focus li {
+    position: relative;
+    padding-left: 1rem;
+  }
+  .focus li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 5px;
+    height: 1px;
+    background: var(--pillar-accent, var(--accent));
+  }
+  .link {
+    margin-top: 1.75rem;
+    font-size: var(--step--2);
+  }
+
+  @media (max-width: 900px) {
+    .pillars {
+      flex-direction: column;
+    }
+    .pillar,
+    .pillar:not(:first-child) {
+      padding: 1.75rem 0;
+      border-left: none;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .pillars:hover .pillar {
+      opacity: 1;
+    }
+  }
+</style>

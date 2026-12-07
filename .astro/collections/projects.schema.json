@@ -49,6 +49,55 @@
             }
           ]
         },
+        "pillar": {
+          "type": "string",
+          "enum": [
+            "applied-ai",
+            "agentic-engineering",
+            "enterprise-engineering"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "Professional Project",
+            "Personal Project",
+            "Prototype",
+            "Experiment",
+            "Research / Learning"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "problem": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "diagram": {
+          "type": "string",
+          "enum": [
+            "rag-pipeline",
+            "agentic-workflow",
+            "toolkit-stack"
+          ]
+        },
+        "needsReview": {
+          "type": "boolean",
+          "default": false
+        },
         "$schema": {
           "type": "string"
         }
@@ -56,7 +105,9 @@
       "required": [
         "title",
         "description",
-        "date"
+        "date",
+        "pillar",
+        "kind"
       ],
       "additionalProperties": false
     }

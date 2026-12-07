@@ -1,0 +1,108 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  kind: string;
+  date: Date;
+  tags?: string[];
+  link?: string;
+  repoUrl?: string;
+  needsReview?: boolean;
+}
+
+const {
+  title,
+  description,
+  category,
+  kind,
+  date,
+  tags = [],
+  link,
+  repoUrl,
+  needsReview = false,
+} = Astro.props;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+---
+
+<article class="card lab-card">
+  <div class="meta">
+    <span class="badge">{kind}</span>
+    <span class="category mono">{category}</span>
+    <time class="mono" datetime={date.toISOString()}>{fmt(date)}</time>
+    {needsReview && <span class="badge review">Details pending</span>}
+  </div>
+  <h3>{title}</h3>
+  <p class="muted">{description}</p>
+  {
+    tags.length > 0 && (
+      <div class="tags">
+        {tags.map((t) => (
+          <span class="tag">{t}</span>
+        ))}
+      </div>
+    )
+  }
+  {
+    (link || repoUrl) && (
+      <div class="links mono">
+        {link && (
+          <a href={link} target="_blank" rel="noopener">
+            open ↗
+          </a>
+        )}
+        {repoUrl && (
+          <a href={repoUrl} target="_blank" rel="noopener">
+            source ↗
+          </a>
+        )}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .lab-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    height: 100%;
+    padding: 1.25rem 1.4rem;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    flex-wrap: wrap;
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+  .category {
+    color: var(--accent);
+    font-size: var(--step--2);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.25rem;
+    font-size: var(--step--2);
+  }
+</style>

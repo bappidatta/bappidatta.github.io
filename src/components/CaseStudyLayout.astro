@@ -1,0 +1,272 @@
+---
+import DiagramFigure from './DiagramFigure.astro';
+import Diagram from './Diagram.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pillar: 'applied-ai' | 'agentic-engineering' | 'enterprise-engineering';
+  kind: string;
+  date: Date;
+  role?: string;
+  context?: string;
+  problem?: string;
+  outcome?: string;
+  architecture?: string[];
+  tags?: string[];
+  demoUrl?: string;
+  repoUrl?: string;
+  needsReview?: boolean;
+  diagram?: 'rag-pipeline' | 'agentic-workflow' | 'toolkit-stack';
+}
+
+const {
+  title,
+  description,
+  pillar,
+  kind,
+  date,
+  role,
+  context,
+  problem,
+  outcome,
+  architecture = [],
+  tags = [],
+  demoUrl,
+  repoUrl,
+  needsReview = false,
+  diagram,
+} = Astro.props;
+
+const diagrams = {
+  'rag-pipeline': {
+    title: 'RAG architecture',
+    caption: 'Ingestion, retrieval, context assembly, and grounded generation.',
+    label: 'Architecture diagram of the retrieval-augmented generation pipeline',
+  },
+  'agentic-workflow': {
+    title: 'Agentic development workflow',
+    caption: 'From understanding an existing codebase to reviewed, verified change.',
+    label: 'Diagram of the agentic development workflow stages',
+  },
+  'toolkit-stack': {
+    title: 'Agent capability composition',
+    caption: 'How a Skill, a Workflow, and a Power fit together.',
+    label: 'Diagram showing how Skills, Workflows, and Powers compose',
+  },
+} as const;
+
+const figure = diagram ? diagrams[diagram] : null;
+
+const pillarLabel = {
+  'applied-ai': 'Applied AI',
+  'agentic-engineering': 'Agentic Engineering',
+  'enterprise-engineering': 'Enterprise Engineering',
+}[pillar];
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+---
+
+<div class="case">
+  <a class="back mono" href="/projects">← All work</a>
+
+  <header class="head reveal">
+    <div class="meta">
+      <span class="badge" data-pillar={pillar}>{pillarLabel}</span>
+      <span class="badge">{kind}</span>
+      <time class="mono" datetime={date.toISOString()}>{fmt(date)}</time>
+      {needsReview && <span class="badge review">Details pending</span>}
+    </div>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+  </header>
+
+  {
+    needsReview && (
+      <div class="notice reveal">
+        <strong>Some details in this case study are marked for confirmation.</strong>
+        <p>
+          Sections that still need input are shown as marked blocks rather than written as
+          fact. Nothing unverified is published as a technical claim.
+        </p>
+      </div>
+    )
+  }
+
+  <div class="grid">
+    <aside class="rail reveal">
+      {context && <div class="rail-item"><h2 class="mono">Context</h2><p>{context}</p></div>}
+      {role && <div class="rail-item"><h2 class="mono">Role</h2><p>{role}</p></div>}
+      {problem && <div class="rail-item"><h2 class="mono">Problem</h2><p>{problem}</p></div>}
+      {
+        architecture.length > 0 && (
+          <div class="rail-item">
+            <h2 class="mono">Architecture</h2>
+            <ul>
+              {architecture.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <div class="rail-item">
+            <h2 class="mono">Stack</h2>
+            <div class="tags">
+              {tags.map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {outcome && <div class="rail-item"><h2 class="mono">Outcome</h2><p>{outcome}</p></div>}
+      {
+        (demoUrl || repoUrl) && (
+          <div class="rail-item">
+            <h2 class="mono">Links</h2>
+            <div class="links mono">
+              {demoUrl && <a href={demoUrl} target="_blank" rel="noopener">demo ↗</a>}
+              {repoUrl && <a href={repoUrl} target="_blank" rel="noopener">source ↗</a>}
+            </div>
+          </div>
+        )
+      }
+    </aside>
+
+    <div class="body">
+      {
+        figure && (
+          <DiagramFigure title={figure.title} caption={figure.caption} label={figure.label}>
+            <Diagram name={diagram} />
+          </DiagramFigure>
+        )
+      }
+      <div class="prose reveal">
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .case {
+    padding-top: 1.5rem;
+  }
+  .back {
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  .head {
+    margin-top: 1.5rem;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    flex-wrap: wrap;
+    color: var(--text-faint);
+    font-size: var(--step--2);
+    margin-bottom: 1.25rem;
+  }
+  h1 {
+    font-size: var(--step-4);
+    margin: 0 0 1rem;
+    max-width: 22ch;
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .notice {
+    margin: 2rem 0 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 1px solid rgba(201, 185, 138, 0.45);
+    font-size: 0.85rem;
+    color: var(--text-faint);
+  }
+  .notice strong {
+    display: block;
+    color: #c9b98a;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .notice p {
+    margin: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+  .rail {
+    position: sticky;
+    top: 5.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .rail-item h2 {
+    margin: 0 0 0.4rem;
+    font-size: var(--step--2);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .rail-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .rail-item ul {
+    margin: 0;
+    padding-left: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .rail-item li::marker {
+    color: var(--accent);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: var(--step--2);
+  }
+  .body {
+    min-width: 0;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .rail {
+      position: static;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+  }
+</style>

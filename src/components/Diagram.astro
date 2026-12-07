@@ -1,0 +1,15 @@
+---
+import RagPipeline from './RagPipeline.astro';
+import AgenticWorkflow from './AgenticWorkflow.astro';
+import ToolkitStack from './ToolkitStack.astro';
+
+interface Props {
+  name?: 'rag-pipeline' | 'agentic-workflow' | 'toolkit-stack';
+}
+
+const { name } = Astro.props;
+---
+
+{name === 'rag-pipeline' && <RagPipeline />}
+{name === 'agentic-workflow' && <AgenticWorkflow />}
+{name === 'toolkit-stack' && <ToolkitStack />}

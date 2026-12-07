@@ -1,53 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, SOCIALS } from '../config';
-const email = SOCIALS.find((s) => s.icon === 'mail')?.url.replace('mailto:', '') ?? '';
+import { SITE, BRAND, SOCIALS, EMAIL } from '../config';
 ---
 
-<BaseLayout title="Contact" description={`Get in touch with ${SITE.name} — ${SITE.title}.`}>
+<BaseLayout
+  title="Contact"
+  description={`Get in touch with ${SITE.name} — ${SITE.title}.`}
+>
   <header class="page-head reveal">
     <p class="eyebrow">Contact</p>
-    <h1>Have a challenging<br />engineering problem?</h1>
-    <p class="muted">
-      I'm seeking new opportunities to apply my skills and experience to challenging,
-      rewarding projects. Tell me what you're building.
+    <h1>Let's talk about <span class="serif">intelligent</span> software</h1>
+    <p class="lead">
+      I'm interested in applied AI engineering, agentic development workflows, and
+      modernization work that needs real engineering depth.
     </p>
   </header>
 
   <div class="contact-grid reveal">
-    <form
-      class="card form"
-      action="https://formspree.io/f/YOUR_FORM_ID"
-      method="POST"
-    >
-      <label>
-        <span>Name</span>
-        <input type="text" name="name" required autocomplete="name" />
-      </label>
-      <label>
-        <span>Email</span>
-        <input type="email" name="email" required autocomplete="email" />
-      </label>
-      <label>
-        <span>Message</span>
-        <textarea name="message" rows="6" required placeholder="What are you building?"></textarea>
-      </label>
-      <button class="btn" type="submit">Send message →</button>
-    </form>
+    <div class="primary card">
+      <h2 class="mono">Direct</h2>
+      <p class="muted">
+        Email is the fastest way to reach me. Tell me what you're building and what
+        problem you're solving.
+      </p>
+      <a class="btn" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>
+      <p class="muted small">{SITE.location} · {SITE.timezone}</p>
+    </div>
 
     <aside class="channels">
       <div class="channel card">
-        <h3 class="mono">Direct</h3>
-        {email && <a class="email" href={`mailto:${email}`}>{email}</a>}
-        <p class="muted small">I'll get back to you as soon as I can.</p>
-      </div>
-      <div class="channel card">
-        <h3 class="mono">Elsewhere</h3>
+        <h2 class="mono">Elsewhere</h2>
         <ul>
           {
             SOCIALS.filter((s) => s.icon !== 'mail').map((s) => (
               <li>
-                <a href={s.url} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                <a
+                  href={s.url}
+                  target={s.url.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener"
+                >
                   {s.name} <span aria-hidden="true">↗</span>
                 </a>
               </li>
@@ -55,12 +46,20 @@ const email = SOCIALS.find((s) => s.icon === 'mail')?.url.replace('mailto:', '')
           }
         </ul>
       </div>
-      <div class="channel card status">
-        <h3 class="mono">Status</h3>
+
+      <div class="channel card">
+        <h2 class="mono">Resume</h2>
         <p class="muted small">
-          <span class="status-dot" aria-hidden="true"></span> {SITE.status}
+          Full professional history as a PDF.
         </p>
-        <p class="muted small">{SITE.location} · {SITE.timezone}</p>
+        <a class="link mono" href={SITE.resumeUrl} download>Download resume ↓</a>
+      </div>
+
+      <div class="channel card">
+        <h2 class="mono">Focus</h2>
+        <ul class="plain">
+          {BRAND.specializations.map((s) => <li>{s}</li>)}
+        </ul>
       </div>
     </aside>
   </div>
@@ -71,84 +70,59 @@ const email = SOCIALS.find((s) => s.icon === 'mail')?.url.replace('mailto:', '')
     padding: 2.5rem 0 2.5rem;
   }
   .page-head h1 {
-    font-size: clamp(2rem, 4.5vw, 2.8rem);
-    margin: 0 0 0.9rem;
+    font-size: var(--step-4);
+    margin: 0 0 1rem;
+    max-width: 18ch;
   }
-  .page-head .muted {
-    max-width: 52ch;
-    margin: 0;
-    font-size: 1.05rem;
-  }
-
   .contact-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: 1.25rem;
     align-items: start;
   }
-
-  .form {
+  .primary {
+    padding: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
-    padding: 1.75rem;
+    align-items: flex-start;
+    gap: 1rem;
   }
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-muted);
+  h2 {
+    margin: 0;
+    font-size: var(--step--2);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-faint);
   }
-  input,
-  textarea {
-    font: inherit;
-    font-size: 0.95rem;
-    padding: 0.65rem 0.85rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--bg-soft);
-    color: var(--text);
-    transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  .primary p {
+    margin: 0;
+    max-width: 46ch;
   }
-  input:focus,
-  textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-dim);
+  .small {
+    font-size: 0.82rem;
   }
-  textarea { resize: vertical; min-height: 120px; }
-  button { align-self: flex-start; }
-
   .channels {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
-  .channel { padding: 1.25rem 1.4rem; }
-  .channel h3 {
-    margin: 0 0 0.75rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-faint);
+  .channel {
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
   }
-  .email {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    display: inline-block;
-    margin-bottom: 0.5rem;
+  .channel p {
+    margin: 0;
   }
-  .small { font-size: 0.82rem; margin: 0.25rem 0 0; }
   .channel ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
   .channel ul a {
     font-size: 0.9rem;
@@ -156,9 +130,16 @@ const email = SOCIALS.find((s) => s.icon === 'mail')?.url.replace('mailto:', '')
     gap: 0.4rem;
     align-items: baseline;
   }
-  .status .small { display: flex; align-items: center; gap: 0.5rem; }
-
+  .plain li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .link {
+    font-size: var(--step--2);
+  }
   @media (max-width: 800px) {
-    .contact-grid { grid-template-columns: 1fr; }
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
