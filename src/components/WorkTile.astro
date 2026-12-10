@@ -49,34 +49,26 @@ const pillarLabel = {
     padding: 2rem 0;
     border-bottom: 1px solid var(--hairline);
     color: var(--text);
-    transition:
-      padding var(--dur) var(--ease),
-      background var(--dur) ease;
   }
   .tile:first-child {
     border-top: 1px solid var(--hairline);
   }
   .tile:hover {
     color: var(--text);
-    padding-left: 1rem;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--tile-accent, var(--accent)) 16%, transparent),
-      transparent 65%
-    );
   }
   .tile[data-pillar='applied-ai'] {
-    --tile-accent: var(--mint);
+    --tile-accent: var(--cyan);
   }
   .tile[data-pillar='agentic-engineering'] {
-    --tile-accent: var(--teal);
+    --tile-accent: var(--violet);
   }
   .tile[data-pillar='enterprise-engineering'] {
-    --tile-accent: var(--violet);
+    --tile-accent: var(--copper);
   }
   .index-num {
     font-size: var(--step-4);
     -webkit-text-stroke-color: var(--tile-accent, var(--accent));
+    transition: color var(--dur-base) var(--ease);
   }
   .tile:hover .index-num {
     color: var(--tile-accent, var(--accent));
@@ -92,19 +84,19 @@ const pillarLabel = {
     color: var(--text-faint);
   }
   .tile[data-pillar='applied-ai'] .pillar {
-    color: var(--mint);
+    color: var(--cyan);
   }
   .tile[data-pillar='agentic-engineering'] .pillar {
-    color: var(--teal);
+    color: var(--violet);
   }
   .tile[data-pillar='enterprise-engineering'] .pillar {
-    color: var(--violet);
+    color: var(--copper);
   }
   .sep {
     color: var(--border-strong);
   }
   .pending {
-    color: #c9b98a;
+    color: var(--pending);
   }
   h3 {
     margin: 0;
@@ -130,13 +122,10 @@ const pillarLabel = {
     font-size: var(--step--2);
     color: var(--text-faint);
     white-space: nowrap;
-    transition:
-      transform var(--dur) var(--ease),
-      color var(--dur) ease;
+    transition: color var(--dur-base) var(--ease);
   }
   .tile:hover .cta {
     color: var(--tile-accent, var(--accent));
-    transform: translateX(6px);
   }
 
   @media (max-width: 760px) {
@@ -144,9 +133,6 @@ const pillarLabel = {
       grid-template-columns: 1fr;
       gap: 0.75rem;
       padding: 1.5rem 0;
-    }
-    .tile:hover {
-      padding-left: 0;
     }
     .index-num {
       font-size: var(--step-2);

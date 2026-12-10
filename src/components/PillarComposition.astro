@@ -33,31 +33,27 @@ import { PILLARS } from '../config';
     padding: 2rem 1.75rem 0 0;
     display: flex;
     flex-direction: column;
-    border-top: 2px solid var(--pillar-accent, var(--accent));
-    transition:
-      flex var(--dur-slow) var(--ease),
-      opacity var(--dur) ease;
+    border-top: 2px solid
+      color-mix(in srgb, var(--pillar-accent, var(--accent)) 40%, transparent);
+    transition: opacity var(--dur-base) var(--ease);
   }
   .pillar[data-pillar='applied-ai'] {
-    --pillar-accent: var(--mint);
+    --pillar-accent: var(--cyan);
   }
   .pillar[data-pillar='agentic-engineering'] {
-    --pillar-accent: var(--teal);
+    --pillar-accent: var(--violet);
   }
   .pillar[data-pillar='enterprise-engineering'] {
-    --pillar-accent: var(--violet);
+    --pillar-accent: var(--copper);
   }
   .pillar:not(:first-child) {
     padding-left: 1.75rem;
     border-left: 1px solid var(--hairline);
   }
+  /* Hovering or focusing one pillar lets the others recede */
   .pillars:has(.pillar:hover) .pillar:not(:hover),
   .pillars:has(.pillar:focus-within) .pillar:not(:focus-within) {
-    opacity: 0.4;
-  }
-  .pillar:hover,
-  .pillar:focus-within {
-    flex-grow: 1.45;
+    opacity: 0.45;
   }
   .index-num {
     font-size: var(--step-3);
@@ -111,9 +107,6 @@ import { PILLARS } from '../config';
       padding: 1.75rem 0;
       border-left: none;
       border-bottom: 1px solid var(--hairline);
-    }
-    .pillars:hover .pillar {
-      opacity: 1;
     }
   }
 </style>

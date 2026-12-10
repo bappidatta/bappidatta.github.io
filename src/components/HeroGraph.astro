@@ -1,0 +1,285 @@
+---
+/**
+ * Hero background: a layered neural network with signals travelling through it.
+ * Canvas 2D, no dependency. Adapts node count and layout to the viewport,
+ * renders one static frame under reduced motion, and pauses off screen.
+ */
+---
+
+<div class="field" data-graph>
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<p class="sr-only">
+  A neural network diagram: input, hidden, and output layers connected by links, with
+  signals travelling forward through the network.
+</p>
+
+<style>
+  .field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    /* Desktop: network occupies the right and top, clear of the headline */
+    -webkit-mask-image: radial-gradient(
+      ellipse 76% 84% at 74% 30%,
+      #000 26%,
+      transparent 72%
+    );
+    mask-image: radial-gradient(
+      ellipse 76% 84% at 74% 30%,
+      #000 26%,
+      transparent 72%
+    );
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Mobile: network sits in a band above the copy */
+  @media (max-width: 720px) {
+    .field {
+      -webkit-mask-image: radial-gradient(
+        ellipse 110% 46% at 50% 10%,
+        #000 22%,
+        transparent 70%
+      );
+      mask-image: radial-gradient(
+        ellipse 110% 46% at 50% 10%,
+        #000 22%,
+        transparent 70%
+      );
+    }
+  }
+</style>
+
+<script>
+  const field = document.querySelector<HTMLElement>('[data-graph]');
+  const canvas = field?.querySelector('canvas');
+
+  if (field && canvas) {
+    const ctx = canvas.getContext('2d');
+
+    if (ctx) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const root = getComputedStyle(document.documentElement);
+      const token = (name: string, fallback: string) =>
+        root.getPropertyValue(name).trim() || fallback;
+
+      const COLORS = {
+        cyan: token('--cyan', '#0e7490'),
+        violet: token('--violet', '#6d5bd0'),
+        copper: token('--copper', '#b45309'),
+      };
+
+      const layerColor = (index: number, total: number) =>
+        index <= 1 ? COLORS.cyan : index >= total - 1 ? COLORS.copper : COLORS.violet;
+
+      const rgba = (hex: string, alpha: number) => {
+        const raw = hex.replace('#', '');
+        const full =
+          raw.length === 3
+            ? raw
+                .split('')
+                .map((c) => c + c)
+                .join('')
+            : raw;
+        const r = parseInt(full.slice(0, 2), 16);
+        const g = parseInt(full.slice(2, 4), 16);
+        const b = parseInt(full.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      };
+
+      type Node = { x: number; y: number; layer: number; r: number; boost: number };
+      type Edge = { a: number; b: number };
+      type Pulse = { edge: number; t: number; speed: number };
+
+      let width = 0;
+      let height = 0;
+      let nodes: Node[] = [];
+      let edges: Edge[] = [];
+      let pulses: Pulse[] = [];
+      let raf = 0;
+      let last = 0;
+      let onScreen = true;
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      const build = () => {
+        const compact = width < 720;
+        const layers = compact ? [2, 3, 3, 2] : [3, 5, 6, 5, 3];
+        const xs = compact ? [0.2, 0.44, 0.68, 0.88] : [0.1, 0.3, 0.5, 0.7, 0.9];
+        const yTop = height * (compact ? 0.07 : 0.14);
+        const yBottom = height * (compact ? 0.5 : 0.86);
+        const usable = Math.max(1, yBottom - yTop);
+
+        nodes = [];
+        edges = [];
+        const starts: number[] = [];
+        let cursor = 0;
+
+        layers.forEach((count, layer) => {
+          starts.push(cursor);
+          const step = usable / Math.max(1, count - 1);
+          for (let j = 0; j < count; j++) {
+            nodes.push({
+              x: xs[layer] * width,
+              y: count === 1 ? yTop + usable / 2 : yTop + j * step,
+              layer,
+              r: layer === 0 || layer === layers.length - 1 ? 3.2 : 2.6,
+              boost: 0,
+            });
+            cursor += 1;
+          }
+        });
+
+        // Each node links to its nearest neighbours in the next layer — a clean
+        // mesh rather than an all-to-all hairball.
+        for (let layer = 0; layer < layers.length - 1; layer++) {
+          const from = layers[layer];
+          const to = layers[layer + 1];
+          for (let j = 0; j < from; j++) {
+            const target = from === 1 ? 0 : Math.round((j * (to - 1)) / (from - 1));
+            for (const candidate of [target - 1, target, target + 1]) {
+              if (candidate >= 0 && candidate < to) {
+                edges.push({ a: starts[layer] + j, b: starts[layer + 1] + candidate });
+              }
+            }
+          }
+        }
+
+        pulses = [];
+        const count = Math.min(edges.length, compact ? 14 : 30);
+        for (let i = 0; i < count; i++) {
+          pulses.push({
+            edge: (i * 5) % edges.length,
+            t: (i * 0.173) % 1,
+            speed: 0.18 + ((i * 13) % 10) / 50,
+          });
+        }
+      };
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        build();
+        draw(0);
+      };
+
+      const draw = (time: number) => {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const node of nodes) {
+          const distance = Math.hypot(pointer.x - node.x, pointer.y - node.y);
+          const target = pointer.active && distance < 170 ? 1 - distance / 170 : 0;
+          node.boost += (target - node.boost) * 0.12;
+        }
+
+        ctx.lineWidth = 1;
+        for (const edge of edges) {
+          const a = nodes[edge.a];
+          const b = nodes[edge.b];
+          const boost = Math.max(a.boost, b.boost);
+          ctx.strokeStyle = rgba(layerColor(a.layer, 5), 0.08 + boost * 0.3);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+
+        for (const pulse of pulses) {
+          const edge = edges[pulse.edge];
+          const a = nodes[edge.a];
+          const b = nodes[edge.b];
+          const x = a.x + (b.x - a.x) * pulse.t;
+          const y = a.y + (b.y - a.y) * pulse.t;
+          const fade = Math.sin(pulse.t * Math.PI);
+          ctx.fillStyle = rgba(layerColor(b.layer, 5), 0.65 * fade);
+          ctx.beginPath();
+          ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const node of nodes) {
+          const breathe = reduceMotion.matches
+            ? 0
+            : Math.sin(time * 0.0015 + node.x * 0.01) * 0.35;
+          const color = layerColor(node.layer, 5);
+
+          ctx.fillStyle = rgba(color, 0.8);
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, node.r + breathe + node.boost * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = rgba(color, 0.16 + node.boost * 0.4);
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, node.r + 5 + node.boost * 4, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      };
+
+      const tick = (time: number) => {
+        const delta = last ? Math.min((time - last) / 1000, 0.1) : 0.016;
+        last = time;
+        for (const pulse of pulses) {
+          pulse.t += pulse.speed * delta;
+          if (pulse.t > 1) pulse.t -= 1;
+        }
+        draw(time);
+        raf = requestAnimationFrame(tick);
+      };
+
+      const start = () => {
+        if (reduceMotion.matches || !onScreen || document.hidden) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          last = 0;
+          draw(0);
+          return;
+        }
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+
+      new IntersectionObserver(
+        (entries) => {
+          onScreen = entries.some((e) => e.isIntersecting);
+          start();
+        },
+        { threshold: 0.02 }
+      ).observe(canvas);
+
+      new ResizeObserver(() => {
+        resize();
+        if (reduceMotion.matches) draw(0);
+      }).observe(canvas);
+
+      window.addEventListener(
+        'pointermove',
+        (event) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = event.clientX - rect.left;
+          pointer.y = event.clientY - rect.top;
+          pointer.active = true;
+          if (reduceMotion.matches) draw(0);
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      document.addEventListener('visibilitychange', start);
+      reduceMotion.addEventListener('change', start);
+
+      resize();
+      start();
+    }
+  }
+</script>

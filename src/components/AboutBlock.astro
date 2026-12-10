@@ -4,10 +4,10 @@ import { BRAND, PROFILE, EDUCATION, AWARDS } from '../config';
 interface Props {
   id?: string;
   index?: string;
-  accent?: 'mint' | 'teal' | 'cyan' | 'violet' | 'warm';
+  accent?: 'cyan' | 'violet' | 'copper';
 }
 
-const { id, index, accent = 'teal' } = Astro.props;
+const { id, index, accent = 'violet' } = Astro.props;
 const education = EDUCATION[0];
 const award = AWARDS[0];
 ---
@@ -29,7 +29,7 @@ const award = AWARDS[0];
       </p>
     </div>
 
-    <ul class="rows distinctions">
+    <ul class="rows distinctions" data-stagger>
       {
         BRAND.distinctions.map((d) => (
           <li>
@@ -44,11 +44,11 @@ const award = AWARDS[0];
 
 <style>
   .about {
-    margin-top: var(--space-9);
+    margin-top: var(--section-gap);
     scroll-margin-top: 5rem;
   }
   .eyebrow {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
   .grid {
     display: grid;

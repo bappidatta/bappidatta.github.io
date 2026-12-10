@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import SectionRail from '../components/SectionRail.astro';
-import HeroField from '../components/HeroField.astro';
+import HeroGraph from '../components/HeroGraph.astro';
 import KineticHeading from '../components/KineticHeading.astro';
 import PillarComposition from '../components/PillarComposition.astro';
 import WorkTile from '../components/WorkTile.astro';
@@ -57,7 +57,7 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
 
   {/* ============ HERO ============ */}
   <section class="hero">
-    <HeroField />
+    <HeroGraph />
 
     <div class="hero-inner">
       <p class="eyebrow">{SITE.name} · {BRAND.identity}</p>
@@ -98,7 +98,8 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
     eyebrow="AI Engineering Focus"
     title="Three pillars, one engineering identity"
     serif="one"
-    accent="teal"
+    accent="cyan"
+    animate={false}
     lead="Applied AI builds the application. Agentic engineering shapes how it gets written."
   >
     <PillarComposition />
@@ -111,7 +112,7 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
     eyebrow="Selected Work"
     title="Case studies, not screenshots"
     serif="not"
-    accent="cyan"
+    accent="violet"
     lead="Problem, architecture, contribution — and what is still unverified."
   >
     <div class="tiles">
@@ -139,7 +140,7 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
     eyebrow="Agentic Engineering"
     title="Beyond AI coding. Engineering with agents"
     serif="Engineering"
-    accent="mint"
+    accent="cyan"
     lead="Engineering discipline, not code generation."
   >
     <WorkflowCompact />
@@ -154,7 +155,7 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
         eyebrow="AI Engineering Lab"
         title="Experiments and prototypes"
         serif="Experiments"
-        accent="warm"
+        accent="copper"
         lead="Labelled by what each entry actually is."
       >
         <div class="lab-grid">
@@ -190,7 +191,7 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
   <AboutBlock id="about" index={number('about')} />
 
   {/* ============ CONTACT ============ */}
-  <section class="contact reveal" data-accent="mint">
+  <section class="contact reveal" data-accent="cyan">
     <div class="hairline"></div>
     <div class="contact-inner">
       <h2>Building something <span class="serif gradient-text">intelligent?</span></h2>
@@ -209,7 +210,7 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
     /* Negative inline margins escape the main container to the viewport edges
        without the scrollbar overflow that 100vw causes. */
     margin-inline: calc(50% - 50vw);
-    min-height: min(88vh, 860px);
+    min-height: min(80vh, 780px);
     display: flex;
     align-items: flex-end;
     overflow: hidden;
@@ -219,26 +220,18 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
     width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 6rem 1.5rem 4rem;
+    padding: 2rem 1.5rem 3.5rem;
   }
   .hero :global(h1) {
     font-size: var(--step-5);
     font-weight: 700;
-    letter-spacing: -0.04em;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
     max-width: 15ch;
     margin-bottom: 1.5rem;
   }
   .hero :global(h1 .serif) {
-    background: linear-gradient(
-      100deg,
-      var(--mint),
-      var(--cyan) 55%,
-      var(--violet)
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--cyan);
   }
   .supporting {
     max-width: 48ch;
@@ -301,7 +294,7 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
 
   /* ---- Contact ---- */
   .contact {
-    margin-top: var(--space-9);
+    margin-top: var(--section-gap);
   }
   .contact-inner {
     margin-top: 2.5rem;
@@ -318,10 +311,10 @@ const number = (id: string) => railSections.find((s) => s.id === id)?.number ?? 
 
   @media (max-width: 760px) {
     .hero {
-      min-height: 78vh;
+      min-height: 68vh;
     }
     .hero-inner {
-      padding: 4rem 1rem 3rem;
+      padding: 1.25rem 1rem 2.5rem;
     }
   }
 </style>
